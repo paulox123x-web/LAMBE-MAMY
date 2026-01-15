@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAMBE PRIMA - Sensi Free Fire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0f0f1a;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Tela Inicial */
+        .home-screen {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), 
+                        url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 4.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #ff6666;
+            margin-bottom: 50px;
+            text-transform: lowercase;
+        }
+
+        .enter-btn {
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 20px 70px;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 25px rgba(255, 0, 0, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 0, 0, 0.7);
+        }
+
+        /* Menu Principal */
+        .main-menu {
+            display: none;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        .menu-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff0000;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #ff0000;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .menu-item {
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            border-color: #ff0000;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ff0000;
+        }
+
+        .menu-item-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #ff3333;
+        }
+
+        .menu-item-desc {
+            color: #aaa;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* Tela de Sensi dos Famosos */
+        .famous-screen, .weapon-screen, .dpi-screen, .cycles-screen, .random-screen {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .famous-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #ff0000;
+        }
+
+        .famous-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff0000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .famous-subtitle {
+            font-size: 1.3rem;
+            color: #ff9999;
+        }
+
+        /* Sugestões Rápidas */
+        .quick-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .quick-suggestion {
+            background: rgba(255, 50, 50, 0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+        }
+
+        .quick-suggestion.active {
+            background: #ff0000;
+            color: white;
+            border-color: #ff0000;
+        }
+
+        .quick-suggestion:hover {
+            background: rgba(255, 0, 0, 0.4);
+            border-color: #ff0000;
+        }
+
+        /* Opções de Prioridade */
+        .priority-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .priority-options {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .priority-option {
+            background: rgba(60, 60, 80, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .priority-option.active {
+            background: #ff0000;
+            color: white;
+            border-color: #ff0000;
+        }
+
+        .priority-option:hover {
+            border-color: #ff0000;
+        }
+
+        /* Botão Gerar */
+        .generate-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .generate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Tabela de Sensi */
+        .sensi-table {
+            width: 100%;
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sensi-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sensi-row:last-child {
+            border-bottom: none;
+        }
+
+        .sensi-category {
+            font-weight: 700;
+            color: #ff9999;
+            font-size: 1.3rem;
+        }
+
+        .sensi-value {
+            font-weight: 900;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Botões de Ação */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .regenerate-btn {
+            background: #333;
+            color: white;
+        }
+
+        .copy-btn {
+            background: #0066cc;
+            color: white;
+        }
+
+        .save-btn {
+            background: #009900;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Aviso */
+        .warning {
+            background: rgba(255, 100, 0, 0.15);
+            border-left: 5px solid #ff6600;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #ffcc99;
+            line-height: 1.5;
+        }
+
+        .warning i {
+            color: #ff9900;
+            margin-right: 10px;
+        }
+
+        /* Tela de Armas */
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .weapon-item {
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .weapon-item:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .weapon-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #ff3333;
+        }
+
+        .weapon-sensi {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Tela DPI Android */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .brand-item {
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .brand-item.active {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.15);
+        }
+
+        .brand-item:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .brand-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ff3333;
+        }
+
+        .dpi-info {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* Tela Ciclos iPhone */
+        .phones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .phone-item {
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .phone-item.active {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.15);
+        }
+
+        .phone-item:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .phone-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ff3333;
+        }
+
+        .cycle-info {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Tela Aleatória */
+        .device-options {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .device-option {
+            background: rgba(30, 30, 45, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .device-option.active {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.15);
+        }
+
+        .device-option:hover {
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .device-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ff3333;
+        }
+
+        .device-desc {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .enter-btn {
+                padding: 15px 50px;
+                font-size: 1.5rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .priority-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .device-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela Inicial -->
+    <div class="home-screen" id="homeScreen">
+        <div class="logo">LAMBE PRIMA</div>
+        <div class="subtitle">sensi</div>
+        <button class="enter-btn" id="enterBtn">
+            ENTRAR <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Menu Principal -->
+    <div class="main-menu" id="mainMenu">
+        <div class="menu-header">
+            <div class="menu-title">LAMBE PRIMA sensi</div>
+            <button class="back-btn" id="backToHome">
+                <i class="fas fa-home"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-item" id="famousBtn">
+                <div class="menu-icon"><i class="fas fa-crown"></i></div>
+                <div class="menu-item-title">Sensi dos Famosos</div>
+                <div class="menu-item-desc">Configurações inspiradas nos pros do Free Fire</div>
+            </div>
+            
+            <div class="menu-item" id="randomBtn">
+                <div class="menu-icon"><i class="fas fa-random"></i></div>
+                <div class="menu-item-title">Gerar Sensi Aleatória</div>
+                <div class="menu-item-desc">Crie sua sensibilidade personalizada automaticamente</div>
+            </div>
+            
+            <div class="menu-item" id="weaponBtn">
+                <div class="menu-icon"><i class="fas fa-gun"></i></div>
+                <div class="menu-item-title">Sensibilidade por Arma</div>
+                <div class="menu-item-desc">Sensi focada na sua arma favorita</div>
+            </div>
+            
+            <div class="menu-item" id="dpiBtn">
+                <div class="menu-icon"><i class="fab fa-android"></i></div>
+                <div class="menu-item-title">DPI (Android)</div>
+                <div class="menu-item-desc">Ajuste de DPI para dispositivos Android</div>
+            </div>
+            
+            <div class="menu-item" id="cyclesBtn">
+                <div class="menu-icon"><i class="fab fa-apple"></i></div>
+                <div class="menu-item-title">Ciclos (iPhone)</div>
+                <div class="menu-item-desc">Geração automática de ciclos para iOS</div>
+            </div>
+            
+            <div class="menu-item" id="favoritesBtn">
+                <div class="menu-icon"><i class="fas fa-star"></i></div>
+                <div class="menu-item-title">Favoritos</div>
+                <div class="menu-item-desc">Suas configurações salvas para rápido acesso</div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i> 
+            <strong>Como funciona?</strong><br>
+            Selecione o tipo de configuração desejada, escolha seu estilo de jogo preferido e receba sugestões otimizadas automaticamente. Salve suas configurações favoritas e teste diretamente no jogo!<br><br>
+            <strong>Aviso Importante:</strong> As configurações variam de acordo com o aparelho, atualização do jogo e preferência pessoal. Teste as sensi sugeridas e faça ajustes conforme necessário para melhor performance.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <!-- Tela Sensi dos Famosos -->
+    <div class="famous-screen" id="famousScreen">
+        <div class="menu-header">
+            <div class="menu-title">Gerador de Sensi</div>
+            <button class="back-btn" id="backToMenu1">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="quick-suggestions">
+            <span class="quick-suggestion">Famosos</span>
+            <span class="quick-suggestion">Aleatória</span>
+            <span class="quick-suggestion">Personal</span>
+        </div>
+        
+        <div class="famous-header">
+            <div class="famous-title">LAMBE PRIMA</div>
+            <div class="famous-subtitle">Estilo: Mais capa</div>
+        </div>
+        
+        <div class="quick-suggestions">
+            <div class="quick-suggestion">Nobru</div>
+            <div class="quick-suggestion">Fantasma</div>
+            <div class="quick-suggestion">Two9</div>
+            <div class="quick-suggestion">Marechal</div>
+            <div class="quick-suggestion">Blackn444</div>
+            <div class="quick-suggestion">Xauan</div>
+            <div class="quick-suggestion active">LAMBE PRIMA</div>
+        </div>
+        
+        <div class="priority-options">
+            <div class="priority-option">Balanceada</div>
+            <div class="priority-option active">Mais capa</div>
+            <div class="priority-option">Mais controle</div>
+            <div class="priority-option">Muito rápida</div>
+        </div>
+        
+        <button class="generate-btn">GERAR SENSI</button>
+        
+        <div class="sensi-table">
+            <div class="sensi-row">
+                <div class="sensi-category">Geral</div>
+                <div class="sensi-value">175</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Red Dot</div>
+                <div class="sensi-value">194</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Mira 2x</div>
+                <div class="sensi-value">163</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Mira 4x</div>
+                <div class="sensi-value">166</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">AWM / Sniper</div>
+                <div class="sensi-value">158</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Olhadinha</div>
+                <div class="sensi-value">177</div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="action-btn regenerate-btn">Gerar de Novo</button>
+            <button class="action-btn copy-btn">Copiar Tudo</button>
+            <button class="action-btn save-btn">Salvar</button>
+        </div>
+        
+        <div class="warning">
+            <i class="fas fa-lightbulb"></i> Esta é uma sugestão gerada. Ajuste os valores conforme seu estilo de jogo e aparelho.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <!-- Tela Sensibilidade por Arma -->
+    <div class="weapon-screen" id="weaponScreen">
+        <div class="menu-header">
+            <div class="menu-title">Sensibilidade por Arma</div>
+            <button class="back-btn" id="backToMenu2">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="quick-suggestions">
+            <div class="quick-suggestion active">UMP</div>
+            <div class="quick-suggestion">XM8</div>
+            <div class="quick-suggestion">Águia do Deserto</div>
+            <div class="quick-suggestion">M1014</div>
+            <div class="quick-suggestion">Carapina</div>
+        </div>
+        
+        <div class="weapons-grid">
+            <div class="weapon-item">
+                <div class="weapon-name">UMP</div>
+                <div class="weapon-sensi">
+                    Geral: 180<br>
+                    Red Dot: 195<br>
+                    Mira 2x: 170<br>
+                    Mira 4x: 160<br>
+                    AWM: 155<br>
+                    Olhadinha: 185
+                </div>
+            </div>
+            
+            <div class="weapon-item">
+                <div class="weapon-name">XM8</div>
+                <div class="weapon-sensi">
+                    Geral: 165<br>
+                    Red Dot: 185<br>
+                    Mira 2x: 160<br>
+                    Mira 4x: 155<br>
+                    AWM: 145<br>
+                    Olhadinha: 170
+                </div>
+            </div>
+            
+            <div class="weapon-item">
+                <div class="weapon-name">Águia do Deserto</div>
+                <div class="weapon-sensi">
+                    Geral: 190<br>
+                    Red Dot: 200<br>
+                    Mira 2x: 175<br>
+                    Mira 4x: 165<br>
+                    AWM: 150<br>
+                    Olhadinha: 195
+                </div>
+            </div>
+            
+            <div class="weapon-item">
+                <div class="weapon-name">M1014</div>
+                <div class="weapon-sensi">
+                    Geral: 170<br>
+                    Red Dot: 185<br>
+                    Mira 2x: 165<br>
+                    Mira 4x: 150<br>
+                    AWM: 140<br>
+                    Olhadinha: 175
+                </div>
+            </div>
+            
+            <div class="weapon-item">
+                <div class="weapon-name">Carapina</div>
+                <div class="weapon-sensi">
+                    Geral: 175<br>
+                    Red Dot: 190<br>
+                    Mira 2x: 165<br>
+                    Mira 4x: 160<br>
+                    AWM: 155<br>
+                    Olhadinha: 180
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i> Sensibilidades variam conforme a arma e seu estilo de jogo. Teste em combate real.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <!-- Tela DPI Android -->
+    <div class="dpi-screen" id="dpiScreen">
+        <div class="menu-header">
+            <div class="menu-title">DPI Android</div>
+            <button class="back-btn" id="backToMenu3">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="brands-grid">
+            <div class="brand-item active">
+                <div class="brand-name">Samsung</div>
+                <div class="dpi-info">DPI: 438<br>Sensi Alta</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Tecno</div>
+                <div class="dpi-info">DPI: 440<br>Sensi Alta</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Redmi</div>
+                <div class="dpi-info">DPI: 432<br>Sensi Média</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Xiaomi</div>
+                <div class="dpi-info">DPI: 435<br>Sensi Média</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Motorola</div>
+                <div class="dpi-info">DPI: 445<br>Sensi Alta</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">LG</div>
+                <div class="dpi-info">DPI: 430<br>Sensi Média</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Asus</div>
+                <div class="dpi-info">DPI: 428<br>Sensi Baixa</div>
+            </div>
+            
+            <div class="brand-item">
+                <div class="brand-name">Realme</div>
+                <div class="dpi-info">DPI: 442<br>Sensi Alta</div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <i class="fas fa-info-circle"></i> DPI (Dots Per Inch) afeta a precisão do toque. Valores mais altos aumentam a sensibilidade. Ajuste conforme sua preferência.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <!-- Tela Ciclos iPhone -->
+    <div class="cycles-screen" id="cyclesScreen">
+        <div class="menu-header">
+            <div class="menu-title">Ciclos iPhone</div>
+            <button class="back-btn" id="backToMenu4">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="phones-grid">
+            <div class="phone-item">
+                <div class="phone-name">iPhone X</div>
+                <div class="cycle-info">Ciclo: 3<br>Sensi Média</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 11</div>
+                <div class="cycle-info">Ciclo: 4<br>Sensi Alta</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 12</div>
+                <div class="cycle-info">Ciclo: 5<br>Sensi Alta</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 13</div>
+                <div class="cycle-info">Ciclo: 6<br>Sensi Média</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 14</div>
+                <div class="cycle-info">Ciclo: 7<br>Sensi Alta</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 15</div>
+                <div class="cycle-info">Ciclo: 8<br>Sensi Média</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 16</div>
+                <div class="cycle-info">Ciclo: 9<br>Sensi Alta</div>
+            </div>
+            
+            <div class="phone-item">
+                <div class="phone-name">iPhone 17</div>
+                <div class="cycle-info">Ciclo: 10<br>Sensi Muito Alta</div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <i class="fas fa-info-circle"></i> Ciclos variam de 1 a 10. Valores mais altos aumentam a sensibilidade do toque. Recomendamos testar antes de usar em partidas ranqueadas.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <!-- Tela Gerar Sensi Aleatória -->
+    <div class="random-screen" id="randomScreen">
+        <div class="menu-header">
+            <div class="menu-title">Gerar Sensi Aleatória</div>
+            <button class="back-btn" id="backToMenu5">
+                <i class="fas fa-arrow-left"></i> Voltar
+            </button>
+        </div>
+        
+        <div class="device-options">
+            <div class="device-option active" id="androidOption">
+                <div class="device-name">Android</div>
+                <div class="device-desc">Gera sensi aleatória para Android</div>
+            </div>
+            
+            <div class="device-option" id="iphoneOption">
+                <div class="device-name">iPhone</div>
+                <div class="device-desc">Gera sensi aleatória para iPhone</div>
+            </div>
+        </div>
+        
+        <button class="generate-btn" id="generateRandomBtn">Gerar Sensi Aleatória</button>
+        
+        <div class="sensi-table" id="randomSensiTable">
+            <div class="sensi-row">
+                <div class="sensi-category">Geral</div>
+                <div class="sensi-value" id="randomGeral">-</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Red Dot</div>
+                <div class="sensi-value" id="randomRedDot">-</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Mira 2x</div>
+                <div class="sensi-value" id="randomMira2x">-</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Mira 4x</div>
+                <div class="sensi-value" id="randomMira4x">-</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">AWM / Sniper</div>
+                <div class="sensi-value" id="randomAWM">-</div>
+            </div>
+            <div class="sensi-row">
+                <div class="sensi-category">Olhadinha</div>
+                <div class="sensi-value" id="randomOlhadinha">-</div>
+            </div>
+        </div>
+        
+        <button class="action-btn regenerate-btn" id="regenerateRandomBtn" style="width: 100%; margin-top: 20px;">
+            Gerar de Novo
+        </button>
+        
+        <div class="warning">
+            <i class="fas fa-dice"></i> Sensibilidade gerada aleatoriamente. Teste em treino antes de usar em partidas.
+        </div>
+        
+        <div class="footer">
+            azekiwenhachote-afk.github.io
+        </div>
+    </div>
+
+    <script>
+        // Elementos principais
+        const homeScreen = document.getElementById('homeScreen');
+        const mainMenu = document.getElementById('mainMenu');
+        const enterBtn = document.getElementById('enterBtn');
+        const backToHome = document.getElementById('backToHome');
+        
+        // Telas
+        const famousScreen = document.getElementById('famousScreen');
+        const weaponScreen = document.getElementById('weaponScreen');
+        const dpiScreen = document.getElementById('dpiScreen');
+        const cyclesScreen = document.getElementById('cyclesScreen');
+        const randomScreen = document.getElementById('randomScreen');
+        
+        // Botões do menu principal
+        const famousBtn = document.getElementById('famousBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const weaponBtn = document.getElementById('weaponBtn');
+        const dpiBtn = document.getElementById('dpiBtn');
+        const cyclesBtn = document.getElementById('cyclesBtn');
+        const favoritesBtn = document.getElementById('favoritesBtn');
+        
+        // Botões de voltar
+        const backToMenu1 = document.getElementById('backToMenu1');
+        const backToMenu2 = document.getElementById('backToMenu2');
+        const backToMenu3 = document.getElementById('backToMenu3');
+        const backToMenu4 = document.getElementById('backToMenu4');
+        const backToMenu5 = document.getElementById('backToMenu5');
+        
+        // Elementos da tela aleatória
+        const androidOption = document.getElementById('androidOption');
+        const iphoneOption = document.getElementById('iphoneOption');
+        const generateRandomBtn = document.getElementById('generateRandomBtn');
+        const regenerateRandomBtn = document.getElementById('regenerateRandomBtn');
+        const randomSensiTable = document.getElementById('randomSensiTable');
+        
+        // Função para mostrar uma tela e esconder outras
+        function showScreen(screenToShow) {
+            // Esconde todas as telas
+            const screens = [homeScreen, mainMenu, famousScreen, weaponScreen, dpiScreen, cyclesScreen, randomScreen];
+            screens.forEach(screen => {
+                screen.style.display = 'none';
+            });
+            
+            // Mostra a tela solicitada
+            screenToShow.style.display = 'block';
+        }
+        
+        // Event listeners para navegação
+        enterBtn.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        backToHome.addEventListener('click', () => {
+            showScreen(homeScreen);
+        });
+        
+        // Navegação do menu principal
+        famousBtn.addEventListener('click', () => {
+            showScreen(famousScreen);
+        });
+        
+        randomBtn.addEventListener('click', () => {
+            showScreen(randomScreen);
+            // Gerar uma sensi aleatória inicial
+            generateRandomSensi();
+        });
+        
+        weaponBtn.addEventListener('click', () => {
+            showScreen(weaponScreen);
+        });
+        
+        dpiBtn.addEventListener('click', () => {
+            showScreen(dpiScreen);
+        });
+        
+        cyclesBtn.addEventListener('click', () => {
+            showScreen(cyclesScreen);
+        });
+        
+        favoritesBtn.addEventListener('click', () => {
+            alert('Funcionalidade "Favoritos" em desenvolvimento!');
+        });
+        
+        // Botões de voltar das telas
+        backToMenu1.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        backToMenu2.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        backToMenu3.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        backToMenu4.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        backToMenu5.addEventListener('click', () => {
+            showScreen(mainMenu);
+        });
+        
+        // Seleção de dispositivo na tela aleatória
+        androidOption.addEventListener('click', () => {
+            androidOption.classList.add('active');
+            iphoneOption.classList.remove('active');
+            generateRandomSensi();
+        });
+        
+        iphoneOption.addEventListener('click', () => {
+            iphoneOption.classList.add('active');
+            androidOption.classList.remove('active');
+            generateRandomSensi();
+        });
+        
+        // Gerar sensibilidade aleatória
+        function generateRandomSensi() {
+            const isAndroid = androidOption.classList.contains('active');
+            const base = isAndroid ? 150 : 140;
+            
+            const sensiValues = [
+                Math.floor(Math.random() * 50) + base, // Geral
+                Math.floor(Math.random() * 60) + base + 10, // Red Dot
+                Math.floor(Math.random() * 40) + base, // Mira 2x
+                Math.floor(Math.random() * 35) + base, // Mira 4x
+                Math.floor(Math.random() * 30) + base - 10, // AWM
+                Math.floor(Math.random() * 45) + base + 5 // Olhadinha
+            ];
+            
+            // Atualizar os valores na tabela
+            document.getElementById('randomGeral').textContent = sensiValues[0];
+            document.getElementById('randomRedDot').textContent = sensiValues[1];
+            document.getElementById('randomMira2x').textContent = sensiValues[2];
+            document.getElementById('randomMira4x').textContent = sensiValues[3];
+            document.getElementById('randomAWM').textContent = sensiValues[4];
+            document.getElementById('randomOlhadinha').textContent = sensiValues[5];
+        }
+        
+        // Event listeners para gerar sensi aleatória
+        generateRandomBtn.addEventListener('click', generateRandomSensi);
+        regenerateRandomBtn.addEventListener('click', generateRandomSensi);
+        
+        // Seleção de marcas DPI
+        const brandItems = document.querySelectorAll('.brands-grid .brand-item');
+        brandItems.forEach(item => {
+            item.addEventListener('click', () => {
+                brandItems.forEach(brand => brand.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+        
+        // Seleção de iPhones
+        const phoneItems = document.querySelectorAll('.phones-grid .phone-item');
+        phoneItems.forEach(item => {
+            item.addEventListener('click', () => {
+                phoneItems.forEach(phone => phone.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+        
+        // Seleção de armas
+        const weaponSuggestions = document.querySelectorAll('#weaponScreen .quick-suggestion');
+        weaponSuggestions.forEach(suggestion => {
+            suggestion.addEventListener('click', () => {
+                weaponSuggestions.forEach(s => s.classList.remove('active'));
+                suggestion.classList.add('active');
+            });
+        });
+        
+        // Seleção de opções de prioridade
+        const priorityOptions = document.querySelectorAll('.priority-option');
+        priorityOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                priorityOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+        
+        // Seleção de sugestões rápidas
+        const quickSuggestions = document.querySelectorAll('.quick-suggestion');
+        quickSuggestions.forEach(suggestion => {
+            suggestion.addEventListener('click', () => {
+                // Não remove a classe active dos botões de navegação (Famosos, Aleatória, Personal)
+                if (!suggestion.parentElement.classList.contains('quick-suggestions') || 
+                    suggestion.textContent === 'Famosos' || 
+                    suggestion.textContent === 'Aleatória' || 
+                    suggestion.textContent === 'Personal') {
+                    return;
+                }
+                
+                // Remove active de todas as sugestões no mesmo grupo
+                const parent = suggestion.parentElement;
+                const siblings = parent.querySelectorAll('.quick-suggestion');
+                siblings.forEach(sib => sib.classList.remove('active'));
+                
+                // Adiciona active à sugestão clicada
+                suggestion.classList.add('active');
+            });
+        });
+        
+        // Botão copiar
+        document.querySelector('.copy-btn')?.addEventListener('click', function() {
+            const sensiValues = [
+                `Geral: ${document.querySelector('.sensi-value').textContent}`,
+                `Red Dot: ${document.querySelectorAll('.sensi-value')[1].textContent}`,
+                `Mira 2x: ${document.querySelectorAll('.sensi-value')[2].textContent}`,
+                `Mira 4x: ${document.querySelectorAll('.sensi-value')[3].textContent}`,
+                `AWM / Sniper: ${document.querySelectorAll('.sensi-value')[4].textContent}`,
+                `Olhadinha: ${document.querySelectorAll('.sensi-value')[5].textContent}`
+            ];
+            
+            const textToCopy = `Sensi LAMBE PRIMA:\n${sensiValues.join('\n')}`;
+            
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    alert('Sensi copiada para a área de transferência!');
+                })
+                .catch(err => {
+                    console.error('Erro ao copiar: ', err);
+                });
+        });
+        
+        // Inicialização
+        showScreen(homeScreen);
+    </script>
+</body>
+</html>
